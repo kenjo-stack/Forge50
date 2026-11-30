@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),crypto=require('crypto');
 const db=new Map(),c={console,crypto,Date,localStorage:{getItem:k=>db.get(k)||null,setItem:(k,v)=>db.set(k,v),removeItem:k=>db.delete(k)}};c.window=c;vm.createContext(c);for(const f of ['data.js','js/exercise-catalog-expansion.js','js/exercise-swaps.js','js/store.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);c.Store.init();const S=c.Store,X=c.ExerciseSwaps,all=Object.keys(X.equipment);
-assert.equal(Object.keys(X.metadata).length,75);for(const id of Object.keys(c.ForgeDefaults.catalog)){assert.ok(X.metadata[id],id);for(const v of X.metadata[id]){assert.ok(X.patterns[v.pattern]);v.equipment.forEach(e=>assert.ok(X.equipment[e]));}}
+assert.equal(Object.keys(X.metadata).length,76);for(const id of Object.keys(c.ForgeDefaults.catalog)){assert.ok(X.metadata[id],id);for(const v of X.metadata[id]){assert.ok(X.patterns[v.pattern]);v.equipment.forEach(e=>assert.ok(X.equipment[e]));}}
 console.log('PASS all stable catalogue IDs have valid equipment and movement metadata');
 assert.equal(X.variants('high-row-machine-assisted-pull-up','lat-pulldown',{pattern:'same',equipment:['machine']}).length,0);assert.equal(X.variants('high-row-machine-assisted-pull-up','lat-pulldown',{pattern:'same',equipment:['assisted-pull-up']}).length,1);
 assert.equal(X.variants('flat-dumbbell-press','incline-dumbbell-press',{pattern:'same',equipment:['dumbbells']}).length,0);
@@ -25,3 +25,18 @@ const rowOriginal=S.session(rowSession).exercises.find(e=>e.id===rowSource.id),r
 assert.equal(JSON.stringify(rowOriginal.sets[0]),rowLogged);assert.equal(rowOriginal.sets.length,1);assert.equal(rowReplacement.sets.length,rowSource.sets.length-1);assert.ok(rowReplacement.sets.every(s=>!s.done&&s.weight===null));
 assert.equal(JSON.stringify(S.state.templates),rowTemplates);assert.equal(JSON.stringify(S.state.cycle),rowCycle);assert.ok(S.readBackup(S.backup()).sessions.find(s=>s.id===rowSession).exercises.some(e=>e.id==='machine-seated-row'));
 console.log('PASS a cable row swaps to the photographed machine only with machine equipment; logged sets survive, the new load is blank, and routines/rotation/backups are preserved');
+
+const pullSession=S.start('back'),pull=S.session(pullSession).exercises.find(e=>e.id==='lat-pulldown');
+const pullFilters={pattern:'same',equipment:['machine']};
+assert.ok(S.swapOptions(pullSession,pull.id,pullFilters).some(e=>e.id==='wide-neutral-grip-lat-pulldown'));
+assert.ok(!S.swapOptions(pullSession,pull.id,{pattern:'same',equipment:['dumbbells','bench']}).some(e=>e.id==='wide-neutral-grip-lat-pulldown'));
+const pullTemplates=JSON.stringify(S.state.templates),pullCycle=JSON.stringify(S.state.cycle);
+S.saveSet(pullSession,pull.id,pull.sets[0].id,{weight:35,reps:10,rir:2,done:true});
+const pullLogged=JSON.stringify(S.session(pullSession).exercises.find(e=>e.id===pull.id).sets[0]);
+S.swapExercise(pullSession,pull.id,'wide-neutral-grip-lat-pulldown',pullFilters);
+assert.equal(JSON.stringify(S.session(pullSession).exercises.find(e=>e.id===pull.id).sets[0]),pullLogged);
+const wide=S.session(pullSession).exercises.find(e=>e.id==='wide-neutral-grip-lat-pulldown');
+assert.equal(wide.sets.length,pull.sets.length-1);assert.ok(wide.sets.every(s=>!s.done&&s.weight===null));
+assert.equal(JSON.stringify(S.state.templates),pullTemplates);assert.equal(JSON.stringify(S.state.cycle),pullCycle);
+assert.ok(S.readBackup(S.backup()).sessions.find(s=>s.id===pullSession).exercises.some(e=>e.id==='wide-neutral-grip-lat-pulldown'));
+console.log('PASS wide neutral-grip pulldown swap retains logs, routines, rotation and backups');
