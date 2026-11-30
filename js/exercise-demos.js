@@ -15,6 +15,7 @@
       const first = assets[0];
       return `<section class="exercise-demo" data-demo-state="idle" aria-label="Animated exercise demonstration">
         ${assets.length > 1 ? `<label class="exercise-demo-choice">Choose a demonstration<select data-demo-choice>${assets.map(asset => `<option value="${escape(asset.id)}">${escape(asset.name)}</option>`).join('')}</select></label>` : ''}
+        ${id === "wide-neutral-grip-lat-pulldown" ? '<p class="forge50-guide-note">Reference animation: standard neutral-grip pulldown. Use the wider outer parallel handles described in Technique; the illustration may show a different attachment.</p>' : ''}
         <figure class="exercise-demo-stage"><img data-demo-image src="${escape(first.poster)}" alt="${escape(first.name)} — static starting position" width="600" height="600" loading="lazy" decoding="async"></figure>
         <button type="button" class="exercise-demo-retry" data-demo-retry hidden>Retry demo</button>
         <p class="exercise-demo-status" data-demo-status role="status" aria-live="polite">The animation starts when you open Demo.</p>

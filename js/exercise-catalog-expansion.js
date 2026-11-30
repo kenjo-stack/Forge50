@@ -1,5 +1,18 @@
 /* Additional exercise definitions. Existing profile and routines stay in data.js. */
 Object.assign(window.ForgeDefaults.catalog, {
+  "wide-neutral-grip-lat-pulldown": {
+    "id": "wide-neutral-grip-lat-pulldown",
+    "name": "Wide Neutral-Grip Lat Pulldown",
+    "sets": 4,
+    "reps": "10-12",
+    "rir": 2,
+    "rest": "2 min",
+    "notes": "Use the outer parallel handles of a multi-grip pulldown bar, palms facing each other. Pull towards the upper chest, driving elbows down; return slowly through a comfortable range. Use a narrower grip if the outer handles feel uncomfortable. Record the selected stack load.",
+    "muscle": "Back",
+    "increment": 1,
+    "weightMode": "total",
+    "restSeconds": 120
+  },
   "machine-seated-row": {
     "id": "machine-seated-row",
     "name": "Machine Seated Row (Chest-Supported)",

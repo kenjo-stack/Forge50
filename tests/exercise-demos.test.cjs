@@ -7,8 +7,10 @@ assert.equal(Object.keys(data.assets).length,75);assert.equal(data.exercises['in
 assert.deepEqual(Array.from(data.exercises['high-row-machine-assisted-pull-up']),['high-row-machine','assisted-pull-up']);
 assert.equal(data.exercises['high-row-machine'][0],'high-row-machine');
 for(const [id,keys] of Object.entries(data.exercises))for(const key of keys)assert.ok(data.assets[key],id+' has a valid local asset');
+assert.deepEqual(Array.from(data.exercises['wide-neutral-grip-lat-pulldown']),['neutral-grip-lat-pulldown']);
+assert.ok(context.ExerciseDemos.render('wide-neutral-grip-lat-pulldown').includes('Reference animation: standard neutral-grip pulldown'));
 assert.ok(Object.isFrozen(data)&&Object.isFrozen(data.exercises)&&Object.isFrozen(data.assets));
-console.log('PASS all 75 catalogue entries have valid animations, including Hack Squat; the combined entry retains both demonstrations');
+console.log('PASS all 76 catalogue entries have valid animations, including Hack Squat; the combined entry retains both demonstrations');
 
 // Decode GIF structure without an image-library dependency: count real frames and delays.
 function inspectGif(bytes){

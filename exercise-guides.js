@@ -6,6 +6,15 @@
 
 const ExerciseGuides = {
   guides: {
+    "Wide Neutral-Grip Lat Pulldown": {
+      focus:"Back width and controlled vertical pulling",
+      primary:"Latissimus dorsi and teres major", secondary:"Biceps, brachialis, forearms, rear deltoids, rhomboids and middle/lower trapezius",
+      setup:"Attach the multi-grip bar to a high cable at a seated lat pulldown station. Secure your thighs under the pads. Take the outer parallel handles, palms facing each other, only if the width is comfortable. Keep feet planted and sit tall.",
+      perform:"With a slight stable backward lean, drive elbows down toward the ribs and bring the handles toward the upper chest. Return slowly to a comfortable overhead stretch, allowing the shoulder blades to move naturally. Do not force the bar to touch your chest.",
+      cues:["Palms face each other","Drive elbows down","Keep wrists neutral","Control the return","Use a narrower grip if needed"],
+      mistakes:"Pulling behind the neck, swinging, excessive backward lean, forcing an uncomfortable grip width or jerking the weight.",
+      equipment:"Seated lat pulldown cable station with multi-grip bar and wide neutral handles"
+    },
     "Machine Seated Row (Chest-Supported)": {
       focus:"Mid/upper-back thickness",
       primary:"Rhomboids and middle trapezius", secondary:"Lats, rear delts, biceps",

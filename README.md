@@ -1,4 +1,6 @@
-# FORGE50 2.12.2 — Skip Exercise Navigation
+# FORGE50 2.12.3 — Wide Neutral-Grip Lat Pulldown
+
+Adds a separate wide neutral-grip pulldown swap for multi-grip cable attachments, bringing the catalogue to 76 exercises. Includes technique, muscle targets, and a labelled standard neutral-grip reference animation. Existing routines and saved exercise IDs are unchanged.
 
 Skip exercise now moves the guided workout to the next unfinished exercise, passing over skipped or fully logged exercises. The full workout shows Skip exercise beside Guide and Swap, then scrolls to the next exercise. Unskip exercise restores it; logged sets, routines and training history are preserved.
 

@@ -2,7 +2,7 @@
 (function(){
   const data={
   "version": "original-gifs-v2",
-  "baseVersion": "2.12.1",
+  "baseVersion": "2.12.3",
   "assets": {
     "incline-dumbbell-fly": {
       "name": "Incline Dumbbell Fly",
@@ -796,6 +796,7 @@
     "one-arm-dumbbell-row": [
       "one-arm-dumbbell-row"
     ],
+    "wide-neutral-grip-lat-pulldown": ["neutral-grip-lat-pulldown"],
     "neutral-grip-lat-pulldown": [
       "neutral-grip-lat-pulldown"
     ],
